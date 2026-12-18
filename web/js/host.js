@@ -1,6 +1,6 @@
 // Lógica "autoritativa" que roda só no celular do host: valida acertos, aplica dano,
 // conta abates, faz renascer e decide quem venceu. Os outros celulares só exibem.
-import { WEAPONS, GUNGAME, damageFor } from './catalog.js';
+import { WEAPONS, GUNGAME, damageFor, statsFor } from './catalog.js';
 
 export const MODES = {
   ffa:     { name: 'Mata-mata', desc: 'Todos contra todos. Vence quem chegar primeiro à meta de abates, ou quem tiver mais abates quando o tempo acabar.' },
@@ -81,10 +81,11 @@ export class HostGame {
   hit(from, m) {
     if (this.phase !== 'play') return;
     const s = this.players.get(from), t = this.players.get(m.target), W = WEAPONS[m.w];
+    const S = W && statsFor(m.w, m.a && typeof m.a === 'object' ? m.a : {});   // acessórios inválidos viram os originais
     if (!s || !t || !W || s === t || !s.alive || !t.alive) return;
     const now = Date.now();
     if (now < t.protectUntil) return;
-    if (now - s.lastShot < W.rate * .6) return;              // anti-spam simples
+    if (now - s.lastShot < S.rate * .6) return;              // anti-spam simples
     const forced = this.weaponOf(s);
     if (forced ? forced !== m.w : W.hidden) return;
     const mode = this.cfg.mode;
@@ -92,7 +93,7 @@ export class HostGame {
     if (mode === 'infec' && s.zombie === t.zombie) return;
     const zones = (Array.isArray(m.z) ? m.z : []).slice(0, W.pellets || 1).filter(z => z === 'head' || z === 'torso' || z === 'limb');
     const dist = Math.max(0, Math.min(500, +m.d || 0));
-    let dmg = 0; for (const z of zones) dmg += damageFor(m.w, z, dist);
+    let dmg = 0; for (const z of zones) dmg += damageFor(S, z, dist);
     if (!dmg) return;
     s.lastShot = now;
     const head = zones.includes('head');

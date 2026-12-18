@@ -36,14 +36,27 @@
 
 <!-- ARSENAL -->
 <section id="scrArsenal" class="scr">
-  <div class="arsTop"><button id="btnArsBack" class="ghost sm">← Voltar</button><h2>Arsenal</h2><div class="equip"><span>Primária <b id="eqP"></b></span><span>Secundária <b id="eqS"></b></span></div></div>
-  <nav id="arsCats"></nav>
-  <ul id="arsList"></ul>
   <div id="arsView"></div>
+  <div class="arsTop">
+    <button id="btnArsBack" class="ghost sm">← Voltar</button>
+    <h2 id="arsTitle">Arsenal</h2>
+    <nav id="arsCats"></nav>
+  </div>
+  <ul id="arsList"></ul>
+  <div class="equip"><span>Primária <b id="eqP"></b></span><span>Secundária <b id="eqS"></b></span></div>
+  <div id="arsStage"></div>
+  <div id="smithHot"></div>
   <div class="arsInfo">
-    <h3 id="arsName"></h3><p id="arsCat" class="desc"></p>
+    <h3 id="arsName"></h3>
+    <p id="arsCat"></p>
+    <p id="arsSight"></p>
     <div id="arsStats"></div>
-    <button id="btnEquip" class="big">Equipar</button>
+    <p id="arsMeta"></p>
+    <div class="arsBtns"><button id="btnSmith" class="ghost">Personalizar</button><button id="btnEquip">Equipar</button></div>
+  </div>
+  <div id="smithBar" hidden>
+    <div class="smithHead"><b id="smithSlot"></b><span id="smithDesc"></span></div>
+    <div id="smithOpts"></div>
   </div>
 </section>
 
@@ -97,7 +110,7 @@
 <!-- JOGO -->
 <section id="scrGame" class="scr cam">
   <div id="fireZone"></div>
-  <div id="scope"><i></i></div>
+  <canvas id="scope"></canvas>
   <div id="vignette"></div>
   <div id="flash"></div>
 
