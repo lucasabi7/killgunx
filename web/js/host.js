@@ -1,13 +1,13 @@
 // Lógica "autoritativa" que roda só no celular do host: valida acertos, aplica dano,
 // conta abates, faz renascer e decide quem venceu. Os outros celulares só exibem.
-import { WEAPONS, LOADOUT, GUNGAME } from './weapons.js';
+import { WEAPONS, GUNGAME, damageFor } from './catalog.js';
 
 export const MODES = {
   ffa:     { name: 'Mata-mata', desc: 'Todos contra todos. Vence quem chegar primeiro à meta de abates, ou quem tiver mais abates quando o tempo acabar.' },
   tdm:     { name: 'Time contra time', teams: true, desc: 'Azul x Laranja, sem fogo amigo. Vence o time que somar a meta de abates primeiro. O host escolhe os times tocando no botão de cada jogador.' },
   lms:     { name: 'Último de pé', desc: 'Cada jogador tem 3 vidas. Perdeu todas, está fora. Vence o último que sobrar (ou quem tiver mais vidas quando o tempo acabar).' },
-  infec:   { name: 'Infecção', desc: 'Um jogador começa zumbi. Zumbi só "morde" de perto (o colete precisa encher o círculo) ou encostando: quem foi tocado aperta FUI PEGO. Mordido vira zumbi. Humanos vencem se alguém sobreviver até o fim do tempo.' },
-  gungame: { name: 'Corrida de armas', desc: 'Cada abate troca sua arma: pistola, escopeta, fuzil, sniper e faca. Vence quem fizer um abate com a faca.' },
+  infec:   { name: 'Infecção', desc: 'Um jogador começa zumbi. Zumbi só morde de perto (até 2 m, a IA mede a distância) ou encostando: quem foi tocado aperta FUI PEGO. Mordido vira zumbi. Humanos vencem se alguém sobreviver até o fim do tempo.' },
+  gungame: { name: 'Corrida de armas', desc: 'Cada abate troca sua arma: pistola, submetralhadora, escopeta, fuzil, precisão e faca. Vence quem fizer um abate com a faca.' },
 };
 
 export class HostGame {
@@ -24,7 +24,7 @@ export class HostGame {
   }
   newPlayer(id, name) {
     return { id, name, sig: null, team: 'A', hp: this.cfg.hp, maxHp: this.cfg.hp, alive: true, kills: 0, deaths: 0,
-             lives: 3, tier: 0, zombie: false, respawnAt: 0, protectUntil: 0, on: true, lastShot: 0 };
+             lives: 3, tier: 0, zombie: false, respawnAt: 0, protectUntil: 0, on: true, lastShot: 0, hs: 0, dmg: 0 };
   }
 
   handle(m, from) {
@@ -60,7 +60,7 @@ export class HostGame {
 
   start() {
     const c = this.cfg, list = [...this.players.values()];
-    for (const p of list) Object.assign(p, { hp: c.hp, maxHp: c.hp, alive: true, kills: 0, deaths: 0, lives: 3, tier: 0, zombie: false, respawnAt: 0, protectUntil: Date.now() + 5000 });
+    for (const p of list) Object.assign(p, { hp: c.hp, maxHp: c.hp, alive: true, kills: 0, deaths: 0, lives: 3, tier: 0, zombie: false, respawnAt: 0, protectUntil: Date.now() + 5000, hs: 0, dmg: 0, team: c.mode === 'infec' ? 'A' : p.team });
     if (c.mode === 'infec') {
       const on = list.filter(p => p.on);
       const z = on[Math.random() * on.length | 0];
@@ -80,25 +80,28 @@ export class HostGame {
 
   hit(from, m) {
     if (this.phase !== 'play') return;
-    const s = this.players.get(from), t = this.players.get(m.target), w = WEAPONS[m.w];
-    if (!s || !t || !w || s === t || !s.alive || !t.alive) return;
+    const s = this.players.get(from), t = this.players.get(m.target), W = WEAPONS[m.w];
+    if (!s || !t || !W || s === t || !s.alive || !t.alive) return;
     const now = Date.now();
     if (now < t.protectUntil) return;
-    if (now - s.lastShot < w.rate * .6) return;              // anti-spam simples
+    if (now - s.lastShot < W.rate * .6) return;              // anti-spam simples
     const forced = this.weaponOf(s);
-    if (forced && forced !== m.w) return;
-    if (!forced && !LOADOUT.includes(m.w) && this.cfg.mode !== 'solo') return;
+    if (forced ? forced !== m.w : W.hidden) return;
     const mode = this.cfg.mode;
     if (mode === 'tdm' && s.team === t.team) return;
     if (mode === 'infec' && s.zombie === t.zombie) return;
+    const zones = (Array.isArray(m.z) ? m.z : []).slice(0, W.pellets || 1).filter(z => z === 'head' || z === 'torso' || z === 'limb');
+    const dist = Math.max(0, Math.min(500, +m.d || 0));
+    let dmg = 0; for (const z of zones) dmg += damageFor(m.w, z, dist);
+    if (!dmg) return;
     s.lastShot = now;
-    let dmg = w.dmg;
-    if (w.pellets) dmg = w.dmg * Math.max(1, Math.min(w.pellets, Math.round(w.pellets * Math.min(1, (m.fill || 0) / .6))));
-    if (mode === 'infec' && s.zombie) { this.net.broadcast({ t: 'dmg', from, to: t.id, dmg: t.hp, w: m.w, hp: 0, kill: true }); this.infect(t, s); this.push(); return; }
-    t.hp = Math.max(0, t.hp - dmg);
+    const head = zones.includes('head');
+    if (mode === 'infec' && s.zombie) { this.net.broadcast({ t: 'dmg', from, to: t.id, dmg: t.hp, w: m.w, hp: 0, kill: true, head }); this.infect(t, s); this.push(); return; }
+    dmg = Math.min(dmg, t.hp);
+    t.hp -= dmg; s.dmg += dmg;
     const kill = t.hp <= 0;
-    this.net.broadcast({ t: 'dmg', from, to: t.id, dmg, w: m.w, hp: t.hp, kill });
-    if (kill) this.kill(s, t, m.w);
+    this.net.broadcast({ t: 'dmg', from, to: t.id, dmg, w: m.w, hp: t.hp, kill, head });
+    if (kill) { if (head) s.hs++; this.kill(s, t, m.w, head); }
     this.push();
   }
 
@@ -109,15 +112,15 @@ export class HostGame {
     this.net.broadcast({ t: 'kill', killer: by?.id || null, victim: t.id, w: 'claws', infected: true });
   }
 
-  kill(s, t, w) {
+  kill(s, t, w, head) {
     const mode = this.cfg.mode;
     s.kills++; t.deaths++; t.alive = false;
     let respawn = true;
     if (mode === 'lms') { t.lives--; respawn = t.lives > 0; }
     t.respawnAt = respawn ? Date.now() + this.cfg.respawn * 1000 : 0;
-    this.net.broadcast({ t: 'kill', killer: s.id, victim: t.id, w, out: !respawn });
+    this.net.broadcast({ t: 'kill', killer: s.id, victim: t.id, w, out: !respawn, head });
     if (mode === 'gungame') {
-      if (w === 'knife') return this.finish(`${s.name} venceu com a faca!`, s.id);
+      if (w === GUNGAME[GUNGAME.length - 1]) return this.finish(`${s.name} venceu com a faca!`, s.id);
       s.tier++;
       this.net.broadcast({ t: 'tier', id: s.id, w: GUNGAME[Math.min(s.tier, GUNGAME.length - 1)] });
     }
@@ -182,7 +185,7 @@ export class HostGame {
       endsIn: this.phase === 'play' ? this.endsAt - now : 0,
       players: [...this.players.values()].map(p => ({
         id: p.id, name: p.name, sig: p.sig, team: p.team, hp: p.hp, maxHp: p.maxHp, alive: p.alive,
-        kills: p.kills, deaths: p.deaths, lives: p.lives, tier: p.tier, zombie: p.zombie, on: p.on,
+        kills: p.kills, deaths: p.deaths, lives: p.lives, tier: p.tier, zombie: p.zombie, on: p.on, hs: p.hs, dmg: p.dmg,
         respawnIn: p.respawnAt ? Math.max(0, p.respawnAt - now) : 0, w: this.weaponOf(p),
       })),
     };

@@ -1,5 +1,12 @@
 # Kill GunX: estudo de como jogar com os amigos
 
+> **Atualização v0.3:** o acerto agora é decidido por uma **IA de pose (MediaPipe)** rodando no próprio celular,
+> sem colete. Ela acha até 3 pessoas na imagem, diz se a mira está na cabeça, no tronco ou num membro e estima a
+> distância pelo tamanho do tronco. Para saber **quem** é a pessoa, o app compara as cores da roupa com o "scan"
+> que cada jogador fez no lobby (no 1 contra 1 nem precisa). A parte de rede abaixo não mudou: o celular de quem
+> atira decide o acerto e o host valida e distribui o dano. As seções sobre cor de colete continuam valendo como
+> modo reserva para aparelhos que não rodam a IA.
+
 ## Resumo
 
 | Pergunta | Resposta curta |
@@ -96,7 +103,7 @@ O navegador **não consegue** falar celular-com-celular sem internet (Web Blueto
 
 ## 5. Próximos passos
 
-1. **v0.1 (agora):** testar a detecção por cor em campo de verdade: distância, sol, sombra e quais cores funcionam.
-2. **v0.2:** servidor próprio de reserva, reconexão automática, fila de reenvio, ajuste de balanceamento pelo feedback.
-3. **v0.3:** APK com Nearby Connections (offline), marcador + cor no colete, capture a bandeira.
+1. **v0.1–v0.2:** detecção por cor do colete, modos de jogo, APK de teste.
+2. **v0.3 (agora):** IA de pose sem colete, armas 3D por categoria, arsenal, tela de vitória e XP. Testar em campo: alcance da IA, acerto do jogador certo com 3+ pessoas, aquecimento.
+3. **v0.4:** servidor próprio de reserva, reconexão automática, APK com Nearby Connections (offline), capture a bandeira.
 4. **v1.0:** APK assinado, ícone e sons finais, tutorial.

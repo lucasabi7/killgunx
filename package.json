@@ -1,6 +1,6 @@
 {
   "name": "kill-gunx",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "",
   "main": "index.js",
   "directories": {
@@ -17,7 +17,9 @@
   "dependencies": {
     "@capacitor/android": "^7.6.11",
     "@capacitor/core": "^7.6.11",
-    "peerjs": "^1.5.4"
+    "@mediapipe/tasks-vision": "^1.4.0",
+    "peerjs": "^1.5.4",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.6.11",

@@ -8,27 +8,42 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
 </head>
 <body>
 
-<!-- Câmera fica atrás de tudo, compartilhada por calibração e jogo -->
-<div id="camWrap" hidden><video id="cam" playsinline muted autoplay></video></div>
+<!-- câmera ao fundo + camada 3D (arma) + camada de marcações da IA -->
+<div id="camWrap" hidden><video id="cam" playsinline muted autoplay></video><canvas id="overlay"></canvas><div id="fpView"></div></div>
 
 <!-- MENU -->
 <section id="scrMenu" class="scr on">
   <div class="menuArt"><img src="img/logo.png" alt="Kill GunX: FPS na vida real"></div>
   <div class="menuBox">
+    <div class="prof"><span class="lvl" id="pLvl">1</span><div><b id="pName">Jogador</b><div class="xpBar"><i id="pXp"></i></div></div><button id="btnArsenal" class="ghost sm">Arsenal</button></div>
     <label>Seu nome<input id="inName" maxlength="14" autocomplete="nickname" placeholder="ex: Lucas"></label>
     <button id="btnCreate" class="big">Criar sala</button>
     <div class="row">
       <input id="inCode" maxlength="4" placeholder="CÓDIGO" autocapitalize="characters">
       <button id="btnJoin">Entrar</button>
     </div>
-    <button id="btnSolo" class="ghost">Treino solo (sem internet)</button>
+    <button id="btnSolo" class="ghost">Treino (sem internet)</button>
     <p id="menuMsg" class="msg"></p>
     <p class="ver">versão de teste <b id="ver"></b></p>
+  </div>
+</section>
+
+<!-- ARSENAL -->
+<section id="scrArsenal" class="scr">
+  <div class="arsTop"><button id="btnArsBack" class="ghost sm">← Voltar</button><h2>Arsenal</h2><div class="equip"><span>Primária <b id="eqP"></b></span><span>Secundária <b id="eqS"></b></span></div></div>
+  <nav id="arsCats"></nav>
+  <ul id="arsList"></ul>
+  <div id="arsView"></div>
+  <div class="arsInfo">
+    <h3 id="arsName"></h3><p id="arsCat" class="desc"></p>
+    <div id="arsStats"></div>
+    <button id="btnEquip" class="big">Equipar</button>
   </div>
 </section>
 
@@ -37,79 +52,80 @@
   <div class="lobbyBox two">
     <header>
       <div><small>SALA</small><div id="lbCode" class="code">----</div></div>
-      <button id="btnLeave" class="ghost sm">Sair</button>
+      <div class="row"><button id="btnLobbyArsenal" class="ghost sm">Arsenal</button><button id="btnLeave" class="ghost sm">Sair</button></div>
     </header>
     <div class="col">
-    <div id="calibCard" class="card warn">
-      <div class="sw" id="mySwatch"></div>
-      <div><b id="calibTitle">Calibre a cor do seu colete</b><br><small id="calibSub">Cada jogador precisa de uma cor forte e diferente (neon funciona melhor).</small></div>
-      <button id="btnCalib">Calibrar</button>
-    </div>
-    <h3>Jogadores <span id="lbCount"></span></h3>
-    <ul id="lbPlayers"></ul>
-    </div><div class="col">
-    <div id="hostCfg">
-      <h3>Configuração (host)</h3>
-      <label>Modo<select id="cfgMode"></select></label>
-      <p id="modeDesc" class="desc"></p>
-      <div class="grid2">
-        <label>Vida<input id="cfgHp" type="number" min="20" max="500" value="100"></label>
-        <label>Tempo (min)<input id="cfgTime" type="number" min="1" max="60" value="10"></label>
-        <label>Meta de abates<input id="cfgGoal" type="number" min="1" max="99" value="10"></label>
-        <label>Renascer (s)<input id="cfgRespawn" type="number" min="0" max="120" value="15"></label>
+      <div id="calibCard" class="card warn">
+        <div class="sw" id="mySwatch"></div>
+        <div><b id="calibTitle">Escaneie sua roupa</b><br><small id="calibSub">A IA reconhece quem você é pelas cores da roupa. Colete colorido é opcional e deixa mais preciso.</small></div>
+        <button id="btnCalib">Escanear</button>
       </div>
-      <button id="btnStart" class="big">Começar partida</button>
+      <div class="card" id="aiCard"><div class="aiDot" id="aiDot"></div><div><b id="aiTitle">IA de detecção</b><br><small id="aiSub">Carregando…</small></div></div>
+      <h3>Jogadores <span id="lbCount"></span></h3>
+      <ul id="lbPlayers"></ul>
     </div>
-    <p id="lbWait" class="msg">Esperando o host começar…</p>
+    <div class="col">
+      <div id="hostCfg">
+        <h3>Configuração (host)</h3>
+        <label>Modo<select id="cfgMode"></select></label>
+        <p id="modeDesc" class="desc"></p>
+        <div class="grid2">
+          <label>Vida<input id="cfgHp" type="number" min="20" max="500" value="100"></label>
+          <label>Tempo (min)<input id="cfgTime" type="number" min="1" max="60" value="10"></label>
+          <label>Meta de abates<input id="cfgGoal" type="number" min="1" max="99" value="10"></label>
+          <label>Renascer (s)<input id="cfgRespawn" type="number" min="0" max="120" value="15"></label>
+        </div>
+        <button id="btnStart" class="big">Começar partida</button>
+      </div>
+      <p id="lbWait" class="msg"></p>
     </div>
   </div>
 </section>
 
-<!-- CALIBRAÇÃO -->
-<section id="scrCalib" class="scr cam">
-  <div class="calibRing"></div>
-  <div class="calibTop">
-    <b id="calibHead">Aponte para o SEU colete</b>
-    <small>Peça para um amigo segurar o celular, ou use um espelho. Encha o círculo com a cor.</small>
-  </div>
-  <div class="calibBot">
-    <div id="calibLive" class="sw"></div>
-    <button id="btnCapture" class="big">Capturar cor</button>
-    <button id="btnCalibCancel" class="ghost">Voltar</button>
+<!-- SCAN DA ROUPA -->
+<section id="scrScan" class="scr cam">
+  <div class="scanTop"><b id="scanHead">Escaneie sua roupa</b><small id="scanSub">Câmera frontal: segure o celular longe para aparecer seu tronco. Ou peça para um amigo usar a câmera traseira.</small></div>
+  <div class="scanBot">
+    <div id="scanLive" class="sw"></div>
+    <span id="scanStatus">Procurando pessoa…</span>
+    <button id="btnScanFlip" class="ghost">Trocar câmera</button>
+    <button id="btnCapture">Capturar</button>
+    <button id="btnScanCancel" class="ghost">Voltar</button>
   </div>
 </section>
 
 <!-- JOGO -->
 <section id="scrGame" class="scr cam">
   <div id="fireZone"></div>
+  <div id="scope"><i></i></div>
   <div id="vignette"></div>
   <div id="flash"></div>
 
   <div id="xhair"><i></i><i></i><i></i><i></i><b></b></div>
   <div id="hitmark"></div>
   <div id="lockName"></div>
+  <div id="pops"></div>
 
   <div class="hudTop">
     <div class="hp">
       <div class="hpLabel"><span id="hpName">—</span><span id="hpNum">100</span></div>
       <div class="hpBar"><div id="hpGhost"></div><div id="hpFill"></div></div>
+      <div id="aiPill">IA</div>
     </div>
-    <div class="timer" id="timer">--:--</div>
-    <div class="score" id="score"></div>
+    <div class="mid"><div class="timer" id="timer">--:--</div><div class="score" id="score"></div></div>
+    <ul id="feed"></ul>
   </div>
-
   <ul id="dmgLog"></ul>
-  <ul id="feed"></ul>
   <div id="banner"></div>
 
-  <div id="gun"></div>
   <div class="ammo"><b id="ammoNow">0</b><span id="ammoMax">/0</span><small id="wpnName"></small></div>
   <div id="reloadBar"><i></i></div>
 
+  <button id="btnFire" class="hb fire" aria-label="Atirar"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 3v9M20 28v9M3 20h9M28 20h9" stroke="currentColor" stroke-width="3"/></svg></button>
   <button id="btnAim" class="hb">MIRA</button>
-  <button id="btnReload" class="hb">RECARREGAR</button>
-  <button id="btnSwap" class="hb sm">TROCAR</button>
-  <button id="btnMenu" class="hb xs">☰</button>
+  <button id="btnReload" class="hb sm" aria-label="Recarregar"><svg viewBox="0 0 40 40"><path d="M30 14a12 12 0 1 0 2 10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M31 5v10H21" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="btnSwap" class="hb swap"><small>TROCAR</small><span id="swapName"></span></button>
+  <button id="btnMenu" class="hb xs" aria-label="Menu">☰</button>
   <button id="btnInfected" class="hb warnb" hidden>FUI PEGO</button>
 
   <div id="deadOv" hidden>
@@ -130,16 +146,18 @@
 
 <!-- FIM -->
 <section id="scrEnd" class="scr">
-  <div class="lobbyBox">
-    <h2 id="endTitle">Fim de jogo</h2>
-    <table id="endTable"></table>
-    <button id="btnBackLobby" class="big">Voltar para a sala</button>
+  <div id="endView"></div>
+  <div class="endL">
+    <h1 id="endTitle">VITÓRIA</h1>
+    <p id="endSub"></p>
+    <div id="endStats"></div>
+    <div class="xpRow"><span class="lvl" id="endLvl">1</span><div class="xpBar big"><i id="endXp"></i></div><b id="endXpTxt"></b></div>
+    <div class="row"><button id="btnBackLobby" class="big">Voltar para a sala</button><button id="btnEndMenu" class="ghost">Menu</button></div>
   </div>
+  <div class="endR"><table id="endTable"></table></div>
 </section>
 
 <div id="toast"></div>
-
-<!-- o jogo é só na horizontal -->
 <div id="rotate"><div class="ph"></div><b>Gire o celular</b><small>Kill GunX é jogado na horizontal</small></div>
 
 <script src="vendor/peerjs.min.js"></script>
