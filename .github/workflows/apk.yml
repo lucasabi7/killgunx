@@ -1,8 +1,11 @@
-# Gera um APK de teste (debug) a cada push na main. Baixe em Actions > execução > Artifacts.
+# Gera um APK de teste (debug) a cada push na main e publica na Release "teste"
+# (link fixo, download sem login):
+# https://github.com/lucasabi7/killgunx/releases/download/teste/mira-real-teste.apk
 name: APK de teste
 on:
   push: { branches: [main] }
   workflow_dispatch:
+permissions: { contents: write }
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -15,7 +18,15 @@ jobs:
       - run: npm ci
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk mira-real-teste.apk
       - uses: actions/upload-artifact@v4
+        with: { name: mira-real-apk, path: mira-real-teste.apk }
+      - uses: softprops/action-gh-release@v2
         with:
-          name: mira-real-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: teste
+          name: Versão de teste (mais recente)
+          prerelease: true
+          body: |
+            APK de teste gerado automaticamente a partir do commit ${{ github.sha }}.
+            Instale no Android: baixe o mira-real-teste.apk, abra e permita "instalar apps desconhecidos".
+          files: mira-real-teste.apk

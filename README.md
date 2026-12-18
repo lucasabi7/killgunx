@@ -5,6 +5,12 @@ Cada jogador usa um colete de cor forte e o app reconhece quem está na mira pel
 
 **Versão atual: v0.1.0 (teste)**
 
+## Links de teste
+
+- **Jogar no navegador:** https://lucasabi7.github.io/killgunx/
+- **APK para Android:** https://github.com/lucasabi7/killgunx/releases/download/teste/mira-real-teste.apk
+  (abra o arquivo no celular e permita "instalar apps desconhecidos")
+
 ## Como testar com os amigos (v0.1)
 
 1. Abra o link da versão web no **Chrome do Android** (ou Safari do iPhone) e permita a câmera.
