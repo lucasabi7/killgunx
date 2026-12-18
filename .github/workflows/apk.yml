@@ -1,0 +1,21 @@
+# Gera um APK de teste (debug) a cada push na main. Baixe em Actions > execução > Artifacts.
+name: APK de teste
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npx cap sync android
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mira-real-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

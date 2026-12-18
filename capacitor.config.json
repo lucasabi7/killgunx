@@ -1,0 +1,6 @@
+{
+  "appId": "com.mirareal.app",
+  "appName": "Mira Real",
+  "webDir": "web",
+  "android": { "allowMixedContent": false }
+}

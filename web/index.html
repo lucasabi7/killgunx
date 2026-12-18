@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Mira Real</title>
+<meta name="theme-color" content="#0e1110">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Câmera fica atrás de tudo, compartilhada por calibração e jogo -->
+<div id="camWrap" hidden><video id="cam" playsinline muted autoplay></video></div>
+
+<!-- MENU -->
+<section id="scrMenu" class="scr on">
+  <div class="menuBox">
+    <div class="logo"><span class="ret"></span><h1>MIRA REAL</h1></div>
+    <p class="tag">FPS na vida real. A câmera é a sua mira.</p>
+    <label>Seu nome<input id="inName" maxlength="14" autocomplete="nickname" placeholder="ex: Lucas"></label>
+    <button id="btnCreate" class="big">Criar sala</button>
+    <div class="row">
+      <input id="inCode" maxlength="4" placeholder="CÓDIGO" autocapitalize="characters">
+      <button id="btnJoin">Entrar</button>
+    </div>
+    <button id="btnSolo" class="ghost">Treino solo (sem internet)</button>
+    <p id="menuMsg" class="msg"></p>
+    <p class="ver">versão de teste <b id="ver"></b></p>
+  </div>
+</section>
+
+<!-- LOBBY -->
+<section id="scrLobby" class="scr">
+  <div class="lobbyBox">
+    <header>
+      <div><small>SALA</small><div id="lbCode" class="code">----</div></div>
+      <button id="btnLeave" class="ghost sm">Sair</button>
+    </header>
+    <div id="calibCard" class="card warn">
+      <div class="sw" id="mySwatch"></div>
+      <div><b id="calibTitle">Calibre a cor do seu colete</b><br><small id="calibSub">Cada jogador precisa de uma cor forte e diferente (neon funciona melhor).</small></div>
+      <button id="btnCalib">Calibrar</button>
+    </div>
+    <h3>Jogadores <span id="lbCount"></span></h3>
+    <ul id="lbPlayers"></ul>
+    <div id="hostCfg">
+      <h3>Configuração (host)</h3>
+      <label>Modo<select id="cfgMode"></select></label>
+      <p id="modeDesc" class="desc"></p>
+      <div class="grid2">
+        <label>Vida<input id="cfgHp" type="number" min="20" max="500" value="100"></label>
+        <label>Tempo (min)<input id="cfgTime" type="number" min="1" max="60" value="10"></label>
+        <label>Meta de abates<input id="cfgGoal" type="number" min="1" max="99" value="10"></label>
+        <label>Renascer (s)<input id="cfgRespawn" type="number" min="0" max="120" value="15"></label>
+      </div>
+      <button id="btnStart" class="big">Começar partida</button>
+    </div>
+    <p id="lbWait" class="msg">Esperando o host começar…</p>
+  </div>
+</section>
+
+<!-- CALIBRAÇÃO -->
+<section id="scrCalib" class="scr cam">
+  <div class="calibRing"></div>
+  <div class="calibTop">
+    <b id="calibHead">Aponte para o SEU colete</b>
+    <small>Peça para um amigo segurar o celular, ou use um espelho. Encha o círculo com a cor.</small>
+  </div>
+  <div class="calibBot">
+    <div id="calibLive" class="sw"></div>
+    <button id="btnCapture" class="big">Capturar cor</button>
+    <button id="btnCalibCancel" class="ghost">Voltar</button>
+  </div>
+</section>
+
+<!-- JOGO -->
+<section id="scrGame" class="scr cam">
+  <div id="fireZone"></div>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+
+  <div id="xhair"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="hitmark"></div>
+  <div id="lockName"></div>
+
+  <div class="hudTop">
+    <div class="hp">
+      <div class="hpLabel"><span id="hpName">—</span><span id="hpNum">100</span></div>
+      <div class="hpBar"><div id="hpGhost"></div><div id="hpFill"></div></div>
+    </div>
+    <div class="timer" id="timer">--:--</div>
+    <div class="score" id="score"></div>
+  </div>
+
+  <ul id="dmgLog"></ul>
+  <ul id="feed"></ul>
+  <div id="banner"></div>
+
+  <div id="gun"></div>
+  <div class="ammo"><b id="ammoNow">0</b><span id="ammoMax">/0</span><small id="wpnName"></small></div>
+  <div id="reloadBar"><i></i></div>
+
+  <button id="btnAim" class="hb">MIRA</button>
+  <button id="btnReload" class="hb">RECARREGAR</button>
+  <button id="btnSwap" class="hb sm">TROCAR</button>
+  <button id="btnMenu" class="hb xs">☰</button>
+  <button id="btnInfected" class="hb warnb" hidden>FUI PEGO</button>
+
+  <div id="deadOv" hidden>
+    <h2>ELIMINADO</h2>
+    <p id="deadBy"></p>
+    <p id="deadCount" class="cd"></p>
+    <small>Volte para sua base enquanto espera.</small>
+  </div>
+  <div id="pauseOv" hidden>
+    <div class="box">
+      <h3>Placar</h3>
+      <table id="pauseTable"></table>
+      <button id="btnResume" class="big">Voltar ao jogo</button>
+      <button id="btnQuit" class="ghost">Sair da partida</button>
+    </div>
+  </div>
+</section>
+
+<!-- FIM -->
+<section id="scrEnd" class="scr">
+  <div class="lobbyBox">
+    <h2 id="endTitle">Fim de jogo</h2>
+    <table id="endTable"></table>
+    <button id="btnBackLobby" class="big">Voltar para a sala</button>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script src="vendor/peerjs.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
