@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Mira Real</title>
+<title>Kill GunX</title>
 <meta name="theme-color" content="#0e1110">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -18,9 +18,8 @@
 
 <!-- MENU -->
 <section id="scrMenu" class="scr on">
+  <div class="menuArt"><img src="img/logo.png" alt="Kill GunX: FPS na vida real"></div>
   <div class="menuBox">
-    <div class="logo"><span class="ret"></span><h1>MIRA REAL</h1></div>
-    <p class="tag">FPS na vida real. A câmera é a sua mira.</p>
     <label>Seu nome<input id="inName" maxlength="14" autocomplete="nickname" placeholder="ex: Lucas"></label>
     <button id="btnCreate" class="big">Criar sala</button>
     <div class="row">
@@ -35,11 +34,12 @@
 
 <!-- LOBBY -->
 <section id="scrLobby" class="scr">
-  <div class="lobbyBox">
+  <div class="lobbyBox two">
     <header>
       <div><small>SALA</small><div id="lbCode" class="code">----</div></div>
       <button id="btnLeave" class="ghost sm">Sair</button>
     </header>
+    <div class="col">
     <div id="calibCard" class="card warn">
       <div class="sw" id="mySwatch"></div>
       <div><b id="calibTitle">Calibre a cor do seu colete</b><br><small id="calibSub">Cada jogador precisa de uma cor forte e diferente (neon funciona melhor).</small></div>
@@ -47,6 +47,7 @@
     </div>
     <h3>Jogadores <span id="lbCount"></span></h3>
     <ul id="lbPlayers"></ul>
+    </div><div class="col">
     <div id="hostCfg">
       <h3>Configuração (host)</h3>
       <label>Modo<select id="cfgMode"></select></label>
@@ -60,6 +61,7 @@
       <button id="btnStart" class="big">Começar partida</button>
     </div>
     <p id="lbWait" class="msg">Esperando o host começar…</p>
+    </div>
   </div>
 </section>
 
@@ -136,6 +138,9 @@
 </section>
 
 <div id="toast"></div>
+
+<!-- o jogo é só na horizontal -->
+<div id="rotate"><div class="ph"></div><b>Gire o celular</b><small>Kill GunX é jogado na horizontal</small></div>
 
 <script src="vendor/peerjs.min.js"></script>
 <script type="module" src="js/main.js"></script>

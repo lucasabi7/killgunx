@@ -1,14 +1,16 @@
-# Mira Real
+# Kill GunX
 
-FPS na vida real para celular: a câmera é a mira, a arma fica na tela, tocar na tela atira.
+![Kill GunX](web/img/keyart.jpg)
+
+FPS na vida real para celular, jogado **na horizontal**: a câmera é a mira, a arma fica na tela, tocar na tela atira.
 Cada jogador usa um colete de cor forte e o app reconhece quem está na mira pela cor.
 
-**Versão atual: v0.1.0 (teste)**
+**Versão atual: v0.2.0 (teste)**
 
 ## Links de teste
 
 - **Jogar no navegador:** https://lucasabi7.github.io/killgunx/
-- **APK para Android:** https://github.com/lucasabi7/killgunx/releases/download/teste/mira-real-teste.apk
+- **APK para Android:** https://github.com/lucasabi7/killgunx/releases/download/teste/kill-gunx-teste.apk
   (abra o arquivo no celular e permita "instalar apps desconhecidos")
 
 ## Como testar com os amigos (v0.1)
@@ -40,6 +42,7 @@ web/            app (HTML/CSS/JS puro, sem build)
   js/main.js    telas, HUD, tiro, dano
   js/weapons.js armas e desenhos
 android/        projeto Android (Capacitor) que embrulha web/ em APK
+art/            arte (keyart.html) e gerador de ícones/splash (node art/render.cjs)
 docs/ESTUDO-MULTIPLAYER.md   estudo: online x offline, como o dano chega
 ```
 

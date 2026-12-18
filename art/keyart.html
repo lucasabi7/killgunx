@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!-- Arte do Kill GunX. Renderizada para PNG/JPG por art/render.cjs.
+     ?v=full (cena + título) | ?v=scene (só o campo, fundo do menu) | ?v=logo (só título, fundo transparente) -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Chakra+Petch:wght@600;700&display=block">
+<style>
+html,body{margin:0;background:transparent}
+svg{display:block}
+.t{font-family:'Black Ops One',sans-serif}
+.h{font-family:'Chakra Petch',sans-serif;font-weight:700}
+</style></head><body>
+<svg id="s" width="1600" height="900" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#070b0a"/><stop offset=".45" stop-color="#1a2620"/>
+    <stop offset=".62" stop-color="#5a3a22"/><stop offset=".70" stop-color="#e2672c"/><stop offset=".72" stop-color="#ffa04a"/>
+  </linearGradient>
+  <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1c4"/><stop offset=".35" stop-color="#ffb24f"/><stop offset="1" stop-color="#ff6a2a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a17"/><stop offset="1" stop-color="#050806"/></linearGradient>
+  <linearGradient id="phone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b302e"/><stop offset="1" stop-color="#0c0e0d"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a57c"/><stop offset="1" stop-color="#8a5a3c"/></linearGradient>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+  <clipPath id="scr"><rect x="0" y="0" width="760" height="356" rx="22"/></clipPath>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="blur"><feGaussianBlur stdDeviation="3"/></filter>
+  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".18"/></pattern>
+
+  <!-- jogador de colete (silhueta), pés em y=0, altura ~300 -->
+  <g id="runner">
+    <path d="M-16 -150 L-44 -40 L-30 0 L-12 0 L-20 -44 L2 -120 Z" fill="#0d110f"/>
+    <path d="M6 -150 L40 -70 L70 -14 L56 -4 L22 -60 L-6 -118 Z" fill="#0d110f"/>
+    <path d="M-38 -250 Q-46 -200 -34 -150 L34 -146 Q44 -200 32 -252 Q0 -268 -38 -250Z" fill="#0d110f"/>
+    <path d="M-32 -244 Q-38 -200 -28 -160 L28 -157 Q36 -200 26 -246 Q0 -258 -32 -244Z" fill="var(--v)"/>
+    <path d="M-32 -244 Q-38 -200 -28 -160 L-18 -160 Q-26 -205 -20 -250Z" fill="#000" opacity=".28"/>
+    <rect x="-30" y="-214" width="58" height="6" fill="#fff" opacity=".55"/>
+    <path d="M28 -238 L84 -214 L118 -220 L120 -208 L82 -198 L24 -214Z" fill="#0d110f"/>
+    <rect x="112" y="-232" width="16" height="30" rx="3" fill="#1d2320"/>
+    <path d="M-34 -236 L-62 -180 L-50 -170 L-24 -214Z" fill="#0d110f"/>
+    <circle cx="0" cy="-282" r="24" fill="#0d110f"/>
+    <path d="M-24 -290 Q0 -316 24 -290 L26 -284 L-26 -284Z" fill="#1d2320"/>
+  </g>
+</defs>
+
+<g id="sceneG">
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1480" cy="600" r="320" fill="url(#sun)" opacity=".9"/>
+  <circle cx="1480" cy="600" r="70" fill="#ffe3a0"/>
+  <g fill="#fff" opacity=".5"><circle cx="720" cy="80" r="1.6"/><circle cx="900" cy="140" r="1.2"/><circle cx="1100" cy="60" r="1.8"/><circle cx="1300" cy="120" r="1.3"/><circle cx="1480" cy="70" r="1.5"/><circle cx="640" cy="200" r="1.1"/><circle cx="1220" cy="220" r="1"/><circle cx="1540" cy="240" r="1.2"/></g>
+  <!-- linha de árvores -->
+  <path d="M0 610 L0 560 L40 548 L60 520 L80 552 L120 540 L140 500 L165 545 L210 530 L240 556 L300 540 L330 506 L352 544 L420 552 L470 530 L500 548 L560 556 L620 538 L640 512 L664 546 L720 560 L800 566 L880 556 L930 534 L950 500 L972 540 L1020 556 L1090 570 L1300 572 L1360 552 L1390 520 L1414 550 L1470 540 L1500 510 L1526 545 L1600 535 L1600 610Z" fill="#0b120e"/>
+  <rect y="606" width="1600" height="294" fill="url(#ground)"/>
+  <g stroke="#c6ff3d" stroke-opacity=".10" stroke-width="2">
+    <path d="M800 606 L-400 900 M800 606 L0 900 M800 606 L400 900 M800 606 L800 900 M800 606 L1200 900 M800 606 L1600 900 M800 606 L2000 900"/>
+    <path d="M0 640 H1600 M0 690 H1600 M0 760 H1600 M0 860 H1600"/>
+  </g>
+  <!-- outros jogadores ao longe -->
+  <use href="#runner" transform="translate(230 640) scale(.22)" style="--v:#c6ff3d"/>
+  <use href="#runner" transform="translate(330 632) scale(-.17 .17)" style="--v:#ff8a2a"/>
+  <use href="#runner" transform="translate(1450 650) scale(-.25 .25)" style="--v:#3d8bff"/>
+  <!-- o alvo real, no mesmo lugar que aparece no celular -->
+  <use href="#runner" transform="translate(985 646) scale(.3)" style="--v:#ff2fb4"/>
+</g>
+
+<!-- celular em primeiro plano -->
+<g id="phoneG" transform="translate(560 420) rotate(-5)">
+  <!-- mão esquerda -->
+  <path d="M-40 300 Q-70 220 -20 160 L40 150 Q60 220 50 300Z" fill="url(#skin)"/>
+  <rect x="-6" y="-6" width="812" height="400" rx="46" fill="#000" opacity=".5" filter="url(#blur)" transform="translate(10 18)"/>
+  <rect x="0" y="0" width="800" height="396" rx="44" fill="url(#phone)" stroke="#3d4440" stroke-width="3"/>
+  <g transform="translate(20 20)">
+    <g clip-path="url(#scr)">
+      <!-- visão da câmera: a cena ampliada -->
+      <g transform="translate(-1950 -840) scale(1.75)"><use href="#sceneG"/></g>
+      <use href="#runner" transform="translate(390 382) scale(1.12)" style="--v:#ff2fb4"/>
+      <rect width="760" height="356" fill="url(#scan)"/>
+      <!-- HUD -->
+      <g class="h" fill="#fff">
+        <text x="18" y="30" font-size="15">VOCÊ</text><text x="196" y="30" font-size="17" text-anchor="end">72</text>
+        <rect x="18" y="38" width="180" height="9" rx="2" fill="#0009" stroke="#fff6"/><rect x="18" y="38" width="130" height="9" rx="2" fill="#c6ff3d"/>
+        <rect x="330" y="12" width="100" height="30" rx="7" fill="#000a"/><text x="380" y="34" font-size="20" text-anchor="middle">4:27</text>
+        <text x="742" y="34" font-size="15" text-anchor="end"><tspan fill="#c6ff3d" font-size="20">3</tspan> / 5 abates</text>
+        <text x="742" y="330" font-size="34" text-anchor="end">27<tspan font-size="15" fill="#9aa59e">/30</tspan></text>
+        <text x="742" y="346" font-size="11" fill="#c6ff3d" text-anchor="end">FUZIL</text>
+      </g>
+      <!-- trava de mira -->
+      <g transform="translate(390 178)" stroke="#ff3b3b" stroke-width="4" filter="url(#glow)">
+        <path d="M0 -34 V-14 M0 14 V34 M-34 0 H-14 M14 0 H34"/>
+        <circle r="3" fill="#ff3b3b" stroke="none"/>
+      </g>
+      <g transform="translate(390 178) rotate(45)" stroke="#fff" stroke-width="4" opacity=".95"><path d="M0 -30 V-16 M0 16 V30 M-30 0 H-16 M16 0 H30"/></g>
+      <text x="390" y="236" class="h" font-size="16" fill="#ff3b3b" text-anchor="middle">RAFA</text>
+      <g transform="translate(470 120)" class="h"><rect x="0" y="-20" width="68" height="28" fill="#5a0b0bcc"/><text x="34" y="0" font-size="20" fill="#fff" text-anchor="middle">−12</text></g>
+      <!-- botões -->
+      <circle cx="60" cy="250" r="38" fill="#c6ff3d"/><text x="60" y="256" class="h" font-size="15" fill="#0b0d0c" text-anchor="middle">MIRA</text>
+      <circle cx="60" cy="324" r="26" fill="#0b0d0cb0" stroke="#fff6" stroke-width="2"/><text x="60" y="328" class="h" font-size="8" fill="#fff" text-anchor="middle">RECARREGAR</text>
+      <!-- arma na tela -->
+      <g transform="translate(330 140) scale(.92) rotate(-10 200 200)">
+        <rect x="40" y="140" width="110" height="14" rx="3" fill="#232725"/>
+        <rect x="140" y="128" width="220" height="44" rx="6" fill="#2f3532"/>
+        <rect x="180" y="110" width="90" height="18" rx="3" fill="#1a1d1c"/>
+        <circle cx="190" cy="119" r="7" fill="#c6ff3d" opacity=".8"/>
+        <path d="M230 172 h34 l10 70 h-40z" fill="#1d201f"/>
+        <rect x="150" y="150" width="70" height="20" rx="4" fill="#3a413d"/>
+        <g transform="translate(40 146)"><path d="M0 0 L-60 -24 L-38 -3 L-78 5 L-38 10 L-58 34 Z" fill="#ffd34d"/><path d="M0 0 L-34 -10 L-24 1 L-40 7 L-18 11 Z" fill="#fff6c2"/></g>
+      </g>
+      <rect width="760" height="356" fill="url(#glass)"/>
+    </g>
+  </g>
+  <circle cx="785" cy="198" r="5" fill="#000"/>
+  <!-- mão direita, dedo no gatilho (na tela) -->
+  <path d="M760 420 Q720 300 760 210 Q800 170 830 200 L860 420Z" fill="url(#skin)"/>
+  <path d="M770 250 Q700 236 690 262 Q700 284 772 280Z" fill="url(#skin)"/>
+  <path d="M-30 210 Q30 190 60 214 Q40 236 -20 240Z" fill="url(#skin)"/>
+</g>
+
+<rect width="1600" height="900" fill="url(#vig)" id="vigR"/>
+
+<!-- título -->
+<g id="title" transform="translate(84 92)">
+  <text class="t" x="0" y="150" font-size="168" fill="#eef2ee" letter-spacing="4">KILL</text>
+  <text class="t" x="0" y="318" font-size="168" fill="#eef2ee" letter-spacing="4">GUN</text>
+  <!-- o X é uma mira -->
+  <g transform="translate(478 258)">
+    <circle r="66" fill="none" stroke="#c6ff3d" stroke-width="12"/>
+    <path d="M0 -96 V-34 M0 34 V96 M-96 0 H-34 M34 0 H96" stroke="#c6ff3d" stroke-width="12"/>
+    <g transform="rotate(45)"><rect x="-10" y="-58" width="20" height="116" fill="#ff3b3b"/><rect x="-58" y="-10" width="116" height="20" fill="#ff3b3b"/></g>
+  </g>
+  <rect x="4" y="350" width="300" height="34" fill="#c6ff3d"/>
+  <text class="h" x="16" y="376" font-size="24" fill="#0b0d0c" letter-spacing="2">FPS NA VIDA REAL</text>
+</g>
+</svg>
+<script>
+const v = new URLSearchParams(location.search).get('v') || 'full';
+const s = document.getElementById('s');
+if (v === 'scene') { document.getElementById('title').remove(); document.getElementById('phoneG').remove(); }
+if (v === 'logo') {
+  for (const el of [...s.children]) if (el.id !== 'title' && el.tagName !== 'defs') el.remove();
+  s.setAttribute('viewBox', '70 80 620 420'); s.setAttribute('width', 1240); s.setAttribute('height', 840);
+}
+document.fonts.ready.then(() => document.body.dataset.ready = 1);
+</script>
+</body></html>

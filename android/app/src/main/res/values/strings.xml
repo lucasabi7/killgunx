@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Mira Real</string>
-    <string name="title_activity_main">Mira Real</string>
-    <string name="package_name">com.mirareal.app</string>
-    <string name="custom_url_scheme">com.mirareal.app</string>
+    <string name="app_name">Kill GunX</string>
+    <string name="title_activity_main">Kill GunX</string>
+    <string name="package_name">com.killgunx.app</string>
+    <string name="custom_url_scheme">com.killgunx.app</string>
 </resources>

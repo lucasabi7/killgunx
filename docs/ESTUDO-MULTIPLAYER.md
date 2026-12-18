@@ -1,4 +1,4 @@
-# Mira Real: estudo de como jogar com os amigos
+# Kill GunX: estudo de como jogar com os amigos
 
 ## Resumo
 

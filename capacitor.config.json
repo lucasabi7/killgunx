@@ -1,6 +1,8 @@
 {
-  "appId": "com.mirareal.app",
-  "appName": "Mira Real",
+  "appId": "com.killgunx.app",
+  "appName": "Kill GunX",
   "webDir": "web",
-  "android": { "allowMixedContent": false }
+  "android": {
+    "allowMixedContent": false
+  }
 }

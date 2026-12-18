@@ -8,7 +8,7 @@
 //
 // Versão APK futura: adicionar transporte 'nearby' (Bluetooth/Wi-Fi Direct, sem internet).
 
-const PREFIX = 'mirareal-v1-';
+const PREFIX = 'killgunx-v1-';
 const qs = new URLSearchParams(location.search);
 
 export class Net {

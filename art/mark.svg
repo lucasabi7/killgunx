@@ -1,0 +1,6 @@
+<!-- marca do Kill GunX: o X em forma de mira. viewBox centrado em 0,0 -->
+<g>
+  <circle r="66" fill="none" stroke="#c6ff3d" stroke-width="14"/>
+  <path d="M0 -104 V-34 M0 34 V104 M-104 0 H-34 M34 0 H104" stroke="#c6ff3d" stroke-width="14"/>
+  <g transform="rotate(45)"><rect x="-11" y="-60" width="22" height="120" fill="#ff3b3b"/><rect x="-60" y="-11" width="120" height="22" fill="#ff3b3b"/></g>
+</g>

@@ -1,4 +1,4 @@
-package com.mirareal.app;
+package com.killgunx.app;
 
 import android.os.Bundle;
 import android.view.WindowManager;

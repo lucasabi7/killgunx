@@ -4,7 +4,7 @@ import { sfx, unlockAudio } from './audio.js';
 import { Net, newCode } from './net.js';
 import { HostGame, MODES } from './host.js';
 
-const VERSION = 'v0.1.0';
+const VERSION = 'v0.2.0';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 $('ver').textContent = VERSION;
@@ -53,6 +53,11 @@ function setZoom(z) {
   } else cssZoom = z;
   $('cam').style.transform = cssZoom > 1 ? `scale(${cssZoom})` : '';
 }
+// tela cheia + trava na horizontal (o navegador só deixa travar em tela cheia; no APK o Android já trava)
+async function goLandscape() {
+  try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); } catch {}
+  try { await screen.orientation?.lock?.('landscape'); } catch {}
+}
 async function keepAwake() { try { wakeLock = await navigator.wakeLock?.request('screen'); } catch {} }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && G.inGame) keepAwake(); });
 
@@ -75,7 +80,7 @@ function wire(n) {
 
 $('btnCreate').onclick = async () => {
   const n = myName(); if (!n) return;
-  unlockAudio();
+  unlockAudio(); goLandscape();
   $('menuMsg').textContent = 'Criando sala…';
   const nn = new Net();
   for (let i = 0; i < 4; i++) {
@@ -93,7 +98,7 @@ $('btnJoin').onclick = async () => {
   const n = myName(); if (!n) return;
   const c = $('inCode').value.trim().toUpperCase();
   if (c.length !== 4) { $('menuMsg').textContent = 'O código tem 4 letras.'; return; }
-  unlockAudio();
+  unlockAudio(); goLandscape();
   $('menuMsg').textContent = 'Conectando…';
   const nn = new Net();
   wire(nn);
@@ -106,7 +111,7 @@ $('btnJoin').onclick = async () => {
 
 $('btnSolo').onclick = () => {
   const n = $('inName').value.trim() || 'Você';
-  unlockAudio();
+  unlockAudio(); goLandscape();
   const loop = { isHost: true, myId: 'host', send(m) { this.onMsg(m, 'host'); }, broadcast(m) { this.onMsg(m, 'host'); }, close() {} };
   wire(loop); myId = 'host'; code = 'SOLO';
   host = new HostGame(net, true);
@@ -146,6 +151,7 @@ function renderLobby() {
   }).join('');
   $('hostCfg').hidden = !net.isHost || solo;
   $('lbWait').hidden = net.isHost;
+  $('lbWait').textContent = `Modo: ${MODES[r.cfg.mode]?.name || ''}. Esperando o host começar…`;
   $('modeDesc').textContent = MODES[r.cfg.mode]?.desc || '';
   if (net.isHost && !solo && document.activeElement?.tagName !== 'INPUT') {
     $('cfgMode').value = r.cfg.mode; $('cfgHp').value = r.cfg.hp; $('cfgTime').value = r.cfg.time; $('cfgGoal').value = r.cfg.goal; $('cfgRespawn').value = r.cfg.respawn;
@@ -219,7 +225,7 @@ async function enterGame() {
   if (!(await startCam())) return;
   show('scrGame');
   keepAwake();
-  try { await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); } catch {}
+  goLandscape();
   G.slot = 0; G.ammo = {}; G.reloading = 0; G.ads = false;
   for (const k in WEAPONS) G.ammo[k] = WEAPONS[k].mag;
   $('hpName').textContent = me()?.name || '';
